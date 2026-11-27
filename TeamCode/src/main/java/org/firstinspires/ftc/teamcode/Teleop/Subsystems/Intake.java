@@ -5,9 +5,14 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 import com.acmerobotics.dashboard.config.Config;
 import com.arcrobotics.ftclib.hardware.motors.Motor;
 import com.arcrobotics.ftclib.hardware.motors.MotorEx;
+import com.pedropathing.ivy.commands.Commands;
+import com.pedropathing.ivy.groups.Groups;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.pedropathing.ivy.*;
+import com.pedropathing.ivy.commands.Commands.*;
+
+import java.security.acl.Group;
 
 
 @Config
@@ -19,8 +24,8 @@ public class Intake {
     public static double flowerIntakePos = 0.0;
     public static double nectarBlockPos = 0.0;
     public static double raisedPos = 0.0;
-    public static double closeGatePos = 0.55;
-    public static double openGatePos = 0.80;
+    public static double closeGatePos = 0.73;
+    public static double openGatePos = 0.99;
 
     public static double power;
     //this robot is going to dance ehehehehehe
@@ -28,15 +33,15 @@ public class Intake {
     public Servo gate;
     public Intake (OpMode opMode){
         intakeMotor = new MotorEx(opMode.hardwareMap, "intake", Motor.GoBILDA.BARE);
-        dancingServo = opMode.hardwareMap.servo.get("dancingServo");
+        //dancingServo = opMode.hardwareMap.servo.get("dancingServo");
         gate = opMode.hardwareMap.servo.get("gate");
 
     }
     //tune these positions later
-    public void raiseTheRoof() {dancingServo.setPosition(0);}
-
-    public void limbo(){dancingServo.setPosition(0);}
-    public void getOnTheDanceFloor(){dancingServo.setPosition(0);}
+//    public void raiseTheRoof() {dancingServo.setPosition(0);}
+//
+//    public void limbo(){dancingServo.setPosition(0);}
+//    public void getOnTheDanceFloor(){dancingServo.setPosition(0);}
     public void openGate() {gate.setPosition(openGatePos);}
     public void closeGate() {gate.setPosition(closeGatePos);}
 
@@ -47,10 +52,11 @@ public class Intake {
     public void stopIntake(){intakeMotor.set(0);}
 
     //??? how do commands work????
-//    public Command closeGate() {
+//    public Command closeGateCommand() {
+//        Groups.sequential()
 //        return instant(() -> gate.setPosition(closeGatePos));
 //    }
-//    public Command openGate() {
+////    public Command openGate() {
 //        return instant(() -> gate.setPosition(openGatePos));
 //    }
 //

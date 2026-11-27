@@ -17,7 +17,7 @@ public class IntakeTesterIterative extends OpMode {
     GamepadEx gp1;
 
 
-    public double intake_power = 0.7;
+    public double intake_power = 1;
     @Override
     public void init() {
         this.intake = new Intake(this);
@@ -31,9 +31,9 @@ public class IntakeTesterIterative extends OpMode {
     @Override
     public void loop(){
         gp1.readButtons();
-        if (gp1.wasJustPressed(GamepadKeys.Button.A)) {
+        if (gp1.isDown(GamepadKeys.Button.A)) {
             intake.setPower(intake_power);
-        } else if (gp1.wasJustPressed(GamepadKeys.Button.B)){
+        } else if (gp1.isDown(GamepadKeys.Button.B)){
             intake.setPower(-intake_power);
         } else {
             intake.setPower(0);
