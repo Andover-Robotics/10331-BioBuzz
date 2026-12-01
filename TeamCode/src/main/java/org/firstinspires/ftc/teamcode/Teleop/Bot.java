@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.Teleop;
 
-import com.arcrobotics.ftclib.command.SequentialCommandGroup;
-import com.arcrobotics.ftclib.command.WaitCommand;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.pedropathing.ivy.*;
 
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.PIDController;
@@ -16,6 +13,7 @@ public class Bot {
     public Shooter shooter;
     public Intake intake;
 
+
     public PIDController pidController;
 
     public static double sleeptime;
@@ -23,6 +21,7 @@ public class Bot {
         this.opMode = opMode;
         this.shooter = new Shooter(opMode);
         this.intake = new Intake(opMode);
+
 
     }
 
@@ -46,5 +45,20 @@ public class Bot {
 
     //commands
 
+    public static void update() {
+        Bot.instance.shooter.periodic();
+    }
+
+
+    public void startShooter(double targetRPM) {
+        shooter.enable();
+        shooter.setTargetRPM(targetRPM);
+    }
+    public void stopShooter() {
+        shooter.disable();
+    }
+    public boolean isShooterAtSpeed() {
+        return shooter.checkSpeed();
+    }
 
 }
