@@ -17,7 +17,7 @@ public class IntakeTesterIterative extends OpMode {
     GamepadEx gp1;
 
 
-    public double intake_power = 1;
+    public double intake_power = 0.7;
     @Override
     public void init() {
         this.intake = new Intake(this);
