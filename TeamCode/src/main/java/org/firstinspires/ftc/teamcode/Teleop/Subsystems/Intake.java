@@ -50,7 +50,7 @@ public class Intake {
 
     public void reverseIntake(double power){intakeMotor.set(-power);}
 
-    public void reverseSlowIntake(){intakeMotor.set(-0.4);}
+    public void reverseSlowIntake(){intakeMotor.set(-0.55);}
 
     public void stopIntake(){intakeMotor.set(0);}
 
