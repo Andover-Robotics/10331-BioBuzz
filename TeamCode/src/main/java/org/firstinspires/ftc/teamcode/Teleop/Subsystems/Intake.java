@@ -49,6 +49,9 @@ public class Intake {
     public void setPower(double power){intakeMotor.set(power);}
 
     public void reverseIntake(double power){intakeMotor.set(-power);}
+
+    public void reverseSlowIntake(){intakeMotor.set(-0.4);}
+
     public void stopIntake(){intakeMotor.set(0);}
 
     //??? how do commands work????
