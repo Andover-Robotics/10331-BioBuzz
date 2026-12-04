@@ -77,6 +77,9 @@ public class TransferTester extends OpMode{
         if (gp2.wasJustPressed(GamepadKeys.Button.B)){
             Shooter.targetRPM -= incr_decr_RPM;
         }
+        if (gp2.wasJustPressed(GamepadKeys.Button.Y)){
+            shooter.reset();
+        }
         shooter.periodic();
 
         telemetry.addData("Intake Power", intake.intakeMotor.get());
