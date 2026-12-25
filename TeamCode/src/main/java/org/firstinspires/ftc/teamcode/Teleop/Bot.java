@@ -43,9 +43,29 @@ public class Bot {
 
     }
 
-    //commands
+    //----------------AUTONOMOUS------------
 
-    public static void update() {
+    public void autonomousShoot() {
+        //intake motors are running in the background
+        //spin up shooter motors
+        shooter.setTargetRPM(3000);
+        shooter.enable();
+    }
+
+    public void autonomousIntake() {
+        intake.closeGate();
+        intake.setPower(1);
+    }
+
+    public void autonomousDancingServo() {
+        //WXYZ needs to be set up
+    }
+
+
+
+
+
+    /*public static void update() {
         Bot.instance.shooter.periodic();
     }
 
@@ -59,6 +79,6 @@ public class Bot {
     }
     public boolean isShooterAtSpeed() {
         return shooter.checkSpeed();
-    }
+    }*/
 
 }
