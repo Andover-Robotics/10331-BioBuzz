@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
 public class GateTest extends OpMode{
     public Intake intake;
     GamepadEx gp1;
-    public double intake_power = 1;
+    public double intake_power = 0.7;
     private static final double incr_decr_RPM = 50;
 
     @Override

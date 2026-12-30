@@ -61,14 +61,14 @@ public class TransferTester extends OpMode{
         }
 
         //testing tranfer
-        if(gp2.wasJustPressed((GamepadKeys.Button.X))){
-            intake.openGate();
-            intake.setPower(intake_power);
-        }
-        if (gp2.wasJustPressed((GamepadKeys.Button.Y))){
-            intake.closeGate();
-            intake.setPower(0);
-        }
+//        if(gp2.wasJustPressed((GamepadKeys.Button.X))){
+//            intake.openGate();
+//            intake.setPower(intake_power);
+//        }
+//        if (gp2.wasJustPressed((GamepadKeys.Button.Y))){
+//            intake.closeGate();
+//            intake.setPower(0);
+//        }
 
         //can use this just to test the shooter
         if (gp2.wasJustPressed(GamepadKeys.Button.A)){
