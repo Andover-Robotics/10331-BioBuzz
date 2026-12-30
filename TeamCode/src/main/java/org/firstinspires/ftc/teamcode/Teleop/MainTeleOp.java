@@ -8,14 +8,14 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
 public class MainTeleOp extends OpMode {
     Bot bot;
     private Follower follower;
-
-    private FtcDashboard ftcDash = FtcDashboard.getInstance();
 
     @Override
     public void init() {
@@ -29,6 +29,21 @@ public class MainTeleOp extends OpMode {
 
     @Override
     public void loop() {
+
+        double distToGoal = bot.getDistanceToHive();
+        double targetRPM = bot.shooter.getInterpolatedRPM(distToGoal);
+
+        if (gamepad1.aWasPressed()){
+            bot.teleOpIntake();
+        }
+        if (gamepad1.bWasPressed()){
+            bot.reverseIntake();
+        }
+
+        if (gamepad2.aWasPressed()){
+            bot.shooter.setTargetRPM(targetRPM);
+        }
+
         double forward =-gamepad1.left_stick_y;
         double lateral = gamepad1.left_stick_x;
         double turn = gamepad1.right_stick_x;

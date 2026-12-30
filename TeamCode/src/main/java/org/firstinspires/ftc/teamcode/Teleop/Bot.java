@@ -32,7 +32,8 @@ public class Bot {
 
     //poses
     public static Pose startPos = new Pose(0,0,0);
-
+    public static double hivePoseX = 0;
+    public static double hivePoseY = 0;
 
     //shooter components for regression, values are arbitrary change later
     public static double[] shooterComponents = {
@@ -45,8 +46,6 @@ public class Bot {
         this.opMode = opMode;
         this.shooter = new Shooter(opMode);
         this.intake = new Intake(opMode);
-
-
     }
 
     //change poses based on alliance
@@ -70,14 +69,22 @@ public class Bot {
 
     public void teleOpIntake(){
         if (!isIntake){
-            intake.closeGate();
             intake.setPower(1);
             isIntake = true;
         } else {
             intake.setPower(0);
             isIntake = false;
         }
+    }
 
+    public void reverseIntake(){
+        if (!isIntake){
+            intake.setPower(-1);
+            isIntake = true;
+        } else {
+            intake.setPower(0);
+            isIntake = false;
+        }
     }
 
     public void teleOpShoot(){
@@ -94,7 +101,11 @@ public class Bot {
         intake.closeGate();
         shooter.isPeriodic = true;
 
-
+    }
+    public double getDistanceToHive(){
+        double robotX = follower.pose().x();
+        double robotY = follower.pose().y();
+        return Math.hypot(hivePoseX - robotX, hivePoseY - robotY);
     }
 
     //----------------AUTONOMOUS------------

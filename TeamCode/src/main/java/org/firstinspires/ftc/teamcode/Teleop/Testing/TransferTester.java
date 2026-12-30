@@ -44,7 +44,7 @@ public class TransferTester extends OpMode{
             intake.setPower(intake_power);
         }
         if (gp1.wasJustPressed(GamepadKeys.Button.B)){
-            intake.reverseSlowIntake();
+            intake.startIntake();
         }
         if (gp1.wasJustPressed(GamepadKeys.Button.Y)){
             intake.reverseIntake(-intake_power);

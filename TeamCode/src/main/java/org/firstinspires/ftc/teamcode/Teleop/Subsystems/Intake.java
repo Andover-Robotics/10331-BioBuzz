@@ -24,8 +24,8 @@ public class Intake {
     public static double flowerIntakePos = 0.0;
     public static double nectarBlockPos = 0.0;
     public static double raisedPos = 0.0;
-    public static double closeGatePos = 0.49;
-    public static double openGatePos = 0.73;
+    public static double closeGatePos = 0.73; //0.73
+    public static double openGatePos = 0.49; //0.49
 
     public static double power;
     //this robot is going to dance ehehehehehe
@@ -50,7 +50,7 @@ public class Intake {
 
     public void reverseIntake(double power){intakeMotor.set(-power);}
 
-    public void reverseSlowIntake(){intakeMotor.set(-0.7);}
+    public void startIntake(){intakeMotor.set(-0.7);}
 
     public void stopIntake(){intakeMotor.set(0);}
 
