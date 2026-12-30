@@ -1,129 +1,144 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-
-
 import com.pedropathing.api.Paths;
+
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.Teleop.Bot;
+import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import com.pedropathing.paths.Path;
-
-
-@Autonomous
+@Autonomous(name = "Red Ranking Point")
 public class autoTrial extends OpMode {
     private Follower follower;
-    //--------------------------FLYWHEEL SETUP--------------------------------
-    private FlywheelLogic shooter = new FlywheelLogic();
-    private boolean shotsTriggered = false;
+    public Bot bot;
+    public Shooter shooter;
+    public Intake intake;
 
-   //------------------------ESTABLISHING PATH STATES-------------------------
+    //-----------PATH_STATES----------
+    public void setPathState (PathState newState)  {
+        pathState=newState;
+        actionTriggered=false;
+
+    }
+    private boolean actionTriggered = false;
+    private ElapsedTime intakeTimer = new ElapsedTime();
+    private ElapsedTime shooterTimer = new ElapsedTime();
+
     public enum PathState {
+        DRIVE_TO_PARK,
 
-        //DRIVE > MOVEMENT STATE
-        //SHOOT > ATTEMPT TO SCORE
-        DRIVE_STARTPOS_SHOOTPOS,
-        SHOOT_PRELOAD,
-        DRIVE_SHOOTPOS_GARDENPOS,
-        DRIVE_GARDENPOS_SHOOTPOS,
-        SHOOT_GARDEN,
-        DRIVE_SHOOTPOS_ENDPOS
+        INTAKE_TEST,
+        SHOOTER_TEST,
+        IDLE
+
+
+
     }
-
-    //-----------------ESTABLISHING POINTS ON THE MAP-------------------------
-    //This path is for the red alliance starting at the upper left park position
     PathState pathState;
-    private final Pose startAndEndPose = new Pose(9.3228, 105.7541, Math.toRadians(0));
-    private final Pose shootPose = new Pose(58.8965, 19.2005, Math.toRadians(90));
-    private final Pose shootPoseControl1 = new Pose (23.5346, 37.7652, Math.toRadians(0));
-    private final Pose gardenPose = new Pose (58.8965, 19.2005, Math.toRadians(90));
-    private final Pose endPoseControl1 = new Pose(18.4092, 35.3852, 0);
 
 
-    //------------------------BUILDING PATHS--------------------------------------------
-    public Path driveStartPosShootPos() {
-        return Paths.curve(startAndEndPose, shootPoseControl1, shootPose).linear(startAndEndPose, shootPose);
-    }
-    public Path driveShootPosGardenPos() {
-        return Paths.line(shootPose,gardenPose).linear(shootPose,gardenPose);
-    }
-    public Path driveGardenPosShooterPos() {
-        return Paths.line(gardenPose, shootPose).linear(gardenPose,shootPose);
-    }
-    public Path driveShootPosEndPos() {
-        return Paths.curve(shootPose, endPoseControl1, startAndEndPose).linear(shootPose, startAndEndPose);
+
+    //-------------SET_POSES---------------------
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final Pose start = poseFactory.of(8.6987, 71.1393, 0);
+    private final Pose path1 = poseFactory.of(11.1435, 107.8555, 0);
+
+    //-------------BUILD_PATHS---------------------
+
+    public Path drive_to_park() {
+        return Paths.line(start, path1).linear(start, path1);
     }
 
-//--------------------SWITCHING BETWEEN PATH STATES--------------------------------
+
+    //----------STATE_MACHINE_LOGIC-------------------
     public void statePathUpdate() {
-        switch (pathState) {
-            case DRIVE_STARTPOS_SHOOTPOS:
-                follower.follow(driveStartPosShootPos());
-                pathState = PathState.SHOOT_PRELOAD;
+        switch(pathState) {
+            case DRIVE_TO_PARK:
+                follower.follow(drive_to_park());
+                setPathState(PathState.INTAKE_TEST);
                 break;
-            case SHOOT_PRELOAD:
+            case  INTAKE_TEST:
                 if (!follower.isBusy()) {
-                    //meaning that robot is in IDLE flywheelState
-                    if (!shotsTriggered) {
-                        shooter.fireShots(4);
-                        shotsTriggered = true;
-                    } else if (shotsTriggered && !shooter.isBusy()) {
-                        //shots are done and we can transition states
-                        pathState = PathState.DRIVE_SHOOTPOS_GARDENPOS;
+                    if (!actionTriggered) {
+                        intakeTimer.reset();
+                        bot.autonomousIntake();
+                        actionTriggered = true;
                     }
                 }
-                break;
-                //TODO need to add in an intake state right here
-            case DRIVE_SHOOTPOS_GARDENPOS:
-                follower.follow(driveShootPosGardenPos());
-                pathState = PathState.DRIVE_GARDENPOS_SHOOTPOS;
-                break;
-            case DRIVE_GARDENPOS_SHOOTPOS:
-                follower.follow(driveGardenPosShooterPos());
-            case SHOOT_GARDEN:
-                if (!follower.isBusy()) {
-                    //meaning that robot is in IDLE flywheelState
-                    if (!shotsTriggered) {
-                        shooter.fireShots(4);
-                        shotsTriggered = true;
-                    } else if (shotsTriggered && !shooter.isBusy()) {
-                        //shots are done and we can transition states
-                        pathState = PathState.DRIVE_SHOOTPOS_ENDPOS;
-                    }
+                if (intakeTimer.seconds()>4 && !follower.isBusy()) {
+                    intake.stopIntake();
+                    actionTriggered =false;
+                    setPathState(PathState.SHOOTER_TEST);
                 }
                 break;
-                //TODO might want to add intake here so that ball has 4 preloaded balls for Teleop
-            case DRIVE_SHOOTPOS_ENDPOS:
-                follower.follow(driveShootPosEndPos());
+            case SHOOTER_TEST:
+                if (!actionTriggered) {
+                    shooterTimer.reset();
+                    bot.autonomousShoot();
+                    actionTriggered = true;
+                }
+                if (shooterTimer.seconds()>4) {
+                    shooter.disable();
+                    intake.stopIntake();
+                    actionTriggered=false;
+                    setPathState(PathState.IDLE);
+                }
                 break;
+            case IDLE:
+                break;
+
         }
     }
 
-        public void setPathState(PathState newState){
-            pathState = newState;
-            shotsTriggered = false;
-        }
-//-------------------------------------INITILIZATION VALUES----------------------------------
-        @Override
-        public void init () {
-            follower = Constants.create(hardwareMap);
-            pathState = PathState.DRIVE_STARTPOS_SHOOTPOS;
-            follower.setPose(startAndEndPose);
-            shooter.init(hardwareMap);
+    private void updateTelemetry() {
+        telemetry.addData("State", pathState);
+        telemetry.addData("Action Triggered", actionTriggered);
+        telemetry.addData("Follower Busy", follower.isBusy());
+        telemetry.addData("Shooter Timer (s)", shooterTimer.seconds());
+        telemetry.addData("Intake Timer (s)", intakeTimer.seconds());
+
+        if (shooter != null) {
+            telemetry.addData("Shooter Speed OK", shooter.checkSpeed());
         }
 
-//----------------------------UPDATE THESE VALUES IN A LOOP----------------------------------
-        @Override
-        public void loop() {
-            follower.update();
-            shooter.update();
-            statePathUpdate();
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
+        telemetry.update();
+    }
 
+    @Override
+    public void init() {
+        follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+        pathState=PathState.DRIVE_TO_PARK;
+        bot = new Bot(this);
+        Bot.instance=bot;
+        shooter = bot.shooter;
+        intake = bot.intake;
+
+    }
+
+
+    @Override
+    public void loop() {
+        follower.update();
+        statePathUpdate();
+
+        shooter.periodic();
+        if (shooter.checkSpeed() && shooter.isEnabled) {
+            intake.openGate();
+            intake.setPower(1);
         }
+        updateTelemetry();
 
+
+    }
 }
+
+
+
