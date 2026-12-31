@@ -7,6 +7,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
@@ -16,10 +17,15 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class MainTeleOp extends OpMode {
     Bot bot;
     private Follower follower;
+    private DcMotorEx intakeMotor = null;
+
 
     @Override
     public void init() {
         TelemetryPacket packet = new TelemetryPacket();
+        intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
+        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
+
         follower = Constants.create(hardwareMap);
 
         //put telemetry that needs to be displayed after initialization
@@ -30,19 +36,21 @@ public class MainTeleOp extends OpMode {
     @Override
     public void loop() {
 
-        double distToGoal = bot.getDistanceToHive();
-        double targetRPM = bot.shooter.getInterpolatedRPM(distToGoal);
+        //double distToGoal = bot.getDistanceToHive();
+        //double targetRPM = bot.shooter.getInterpolatedRPM(distToGoal);
 
-        if (gamepad1.aWasPressed()){
+        if (gamepad1.left_trigger_pressed){
             bot.teleOpIntake();
         }
-        if (gamepad1.bWasPressed()){
+        if (gamepad1.right_trigger_pressed){
             bot.reverseIntake();
         }
 
-        if (gamepad2.aWasPressed()){
-            bot.shooter.setTargetRPM(targetRPM);
+        if (gamepad2.left_trigger_pressed){
+            bot.gateAction();
         }
+
+
 
         double forward =-gamepad1.left_stick_y;
         double lateral = gamepad1.left_stick_x;
@@ -52,7 +60,6 @@ public class MainTeleOp extends OpMode {
 
         //bot.intake.closeGate().schedule();
 
-        bot.shooter.periodic();
         TelemetryPacket packet = new TelemetryPacket();
 
         //put all controller commands here

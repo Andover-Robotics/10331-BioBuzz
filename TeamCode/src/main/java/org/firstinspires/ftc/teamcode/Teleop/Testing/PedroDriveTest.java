@@ -34,8 +34,8 @@ public class PedroDriveTest extends OpMode {
         //gp1.readButtons();
         follower.manual(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
         );
 
         follower.update();

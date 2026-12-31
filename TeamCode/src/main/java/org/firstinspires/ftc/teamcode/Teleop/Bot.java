@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.Teleop;
 
+import com.acmerobotics.dashboard.config.Config;
+import com.arcrobotics.ftclib.command.Command;
+import com.arcrobotics.ftclib.command.InstantCommand;
+import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.arcrobotics.ftclib.drivebase.MecanumDrive;
 import com.arcrobotics.ftclib.geometry.Pose2d;
 import com.pedropathing.follower.Follower;
@@ -10,6 +14,7 @@ import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.PIDController;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
 
+@Config
 public class Bot {
     //add all parts of bot here
     public static Bot instance;
@@ -18,18 +23,13 @@ public class Bot {
     public Intake intake;
     public Follower follower;
 
-    public boolean isIntake,isShooting;
+    public boolean isIntake,isShooting, isGateOpen, isFlowerIntakePos;
+    public static double intakePower = 1;
 
     //alliance boolean
     public boolean isRed;
 
-
-    public PIDController pidController;
-
-    public static MecanumDrive drive;
-
-    public static double sleeptime;
-
+    private static final double incr_decr_RPM = 50;
     //poses
     public static Pose startPos = new Pose(0,0,0);
     public static double hivePoseX = 0;
@@ -52,6 +52,8 @@ public class Bot {
     public void updatePoses(){
         if (isRed){
             startPos = new Pose(0,0,0);
+        } else {
+            startPos = new Pose(0,0,0);
         }
     }
     public void switchAlliance(){
@@ -60,16 +62,10 @@ public class Bot {
     }
 
 
-    public static double regressionRPM(double dist){
-        //some equation smt like this depending on regression polynomial
-        double shooterAComponent = shooterComponents[0] + Math.pow(dist,4);
-        double regressionRPM = shooterAComponent + 50; //placeholder
-        return regressionRPM;
-    }
 
     public void teleOpIntake(){
         if (!isIntake){
-            intake.setPower(1);
+            intake.setPower(intakePower);
             isIntake = true;
         } else {
             intake.setPower(0);
@@ -79,13 +75,34 @@ public class Bot {
 
     public void reverseIntake(){
         if (!isIntake){
-            intake.setPower(-1);
+            intake.setPower(-intakePower);
             isIntake = true;
         } else {
             intake.setPower(0);
             isIntake = false;
         }
     }
+
+    public void gateAction(){
+        if (!isGateOpen) {
+            intake.openGate();
+            isGateOpen = true;
+        }else {
+            intake.closeGate();
+            isGateOpen = true;
+        }
+    }
+
+    public void flowerAction(){
+        if (!isFlowerIntakePos) {
+            intake.lowerFlowerIntake();
+            isFlowerIntakePos = true;
+        }else {
+            intake.raiseFlowerIntake();
+            isFlowerIntakePos = true;
+        }
+    }
+
 
     public void teleOpShoot(){
         if (!isShooting){
@@ -108,6 +125,13 @@ public class Bot {
         return Math.hypot(hivePoseX - robotX, hivePoseY - robotY);
     }
 
+    public static double regressionRPM(double dist){
+        //some equation smt like this depending on regression polynomial
+        double shooterAComponent = shooterComponents[0] + Math.pow(dist,4);
+        double regressionRPM = shooterAComponent + 50; //placeholder
+        return regressionRPM;
+    }
+
     //----------------AUTONOMOUS------------
 
     public void autonomousShoot() {
@@ -125,6 +149,8 @@ public class Bot {
     public void autonomousDancingServo() {
         //WXYZ needs to be set up
     }
+
+
 
 
 

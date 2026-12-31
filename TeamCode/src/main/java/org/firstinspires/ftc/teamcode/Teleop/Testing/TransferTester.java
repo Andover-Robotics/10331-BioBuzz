@@ -2,12 +2,15 @@ package org.firstinspires.ftc.teamcode.Teleop.Testing;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
 //test everything
 @TeleOp (name = "Transfer Test", group = "testing")
 public class TransferTester extends OpMode{
@@ -16,6 +19,7 @@ public class TransferTester extends OpMode{
     public double intake_power = 0.7;
     public Shooter shooter;
     private static final double incr_decr_RPM = 50;
+    private Follower follower;
 
     @Override
     public void init() {
@@ -25,6 +29,9 @@ public class TransferTester extends OpMode{
         //shooter stuff
         this.shooter = new Shooter(this);
         shooter.enable();
+
+        follower = Constants.create(hardwareMap);
+
 
         //misc
         gp1 = new GamepadEx(gamepad1);
@@ -80,7 +87,16 @@ public class TransferTester extends OpMode{
         if (gp2.wasJustPressed(GamepadKeys.Button.Y)){
             shooter.reset();
         }
+
         shooter.periodic();
+
+        follower.manual(
+                -gamepad1.left_stick_y,
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
+        );
+
+        follower.update();
 
         telemetry.addData("Intake Power", intake.intakeMotor.get());
         telemetry.addData("Intake Encoder Position", intake.intakeMotor.getCurrentPosition());

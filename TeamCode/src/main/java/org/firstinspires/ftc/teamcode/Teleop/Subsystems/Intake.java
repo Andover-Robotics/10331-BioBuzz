@@ -21,20 +21,20 @@ public class Intake {
     public final MotorEx intakeMotor;
 
     //Servo positions
-    public static double flowerIntakePos = 0.0;
-    public static double nectarBlockPos = 0.0;
-    public static double raisedPos = 0.0;
-    public static double closeGatePos = 0.73; //0.73
+    public static double flowerIntakePos = 0.75;
+    public static double raisedPos = 0.2;
+    public static double closeGatePos =0.73; // was 0.73
     public static double openGatePos = 0.49; //0.49
 
     public static double power;
     //this robot is going to dance ehehehehehe
-    public Servo dancingServo;
+    public Servo flowerServo;
     public Servo gate;
     public Intake (OpMode opMode){
         intakeMotor = new MotorEx(opMode.hardwareMap, "intake", Motor.GoBILDA.BARE);
         //dancingServo = opMode.hardwareMap.servo.get("dancingServo");
         gate = opMode.hardwareMap.servo.get("gate");
+        flowerServo = opMode.hardwareMap.servo.get("flower");
 
     }
     //tune these positions later
@@ -53,6 +53,10 @@ public class Intake {
     public void startIntake(){intakeMotor.set(-0.7);}
 
     public void stopIntake(){intakeMotor.set(0);}
+
+    public void lowerFlowerIntake(){flowerServo.setPosition(flowerIntakePos);}
+    public void raiseFlowerIntake(){flowerServo.setPosition(raisedPos);}
+
 
     //??? how do commands work????
 //    public Command closeGateCommand() {

@@ -11,10 +11,10 @@ import com.arcrobotics.ftclib.controller.PIDController;
 @Config
 public class Shooter {
 
-    public static double kP = 0.000001;
+    public static double kP = 0.00084;
     public static double kI = 0;
     public static double kD = 0;
-    public static double kF = 0.00030;
+    public static double kF = 0.00026;
     public static double targetRPM = 0;
 
     public static double toleranceRPM = 50;
