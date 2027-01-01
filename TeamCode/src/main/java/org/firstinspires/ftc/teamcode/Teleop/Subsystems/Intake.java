@@ -23,8 +23,8 @@ public class Intake {
     //Servo positions
     public static double flowerIntakePos = 0.75;
     public static double raisedPos = 0.2;
-    public static double closeGatePos =0.73; // was 0.73
-    public static double openGatePos = 0.49; //0.49
+    public static double closeGatePos = 0.56; // was 0.73
+    public static double openGatePos = 0.35; //0.49
 
     public static double power;
     //this robot is going to dance ehehehehehe
@@ -50,7 +50,7 @@ public class Intake {
 
     public void reverseIntake(double power){intakeMotor.set(-power);}
 
-    public void startIntake(){intakeMotor.set(-0.7);}
+    public void startIntake(){intakeMotor.set(-1);}
 
     public void stopIntake(){intakeMotor.set(0);}
 

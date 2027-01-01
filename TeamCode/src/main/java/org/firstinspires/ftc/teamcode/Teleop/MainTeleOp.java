@@ -17,15 +17,12 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class MainTeleOp extends OpMode {
     Bot bot;
     private Follower follower;
-    private DcMotorEx intakeMotor = null;
-
 
     @Override
     public void init() {
-        TelemetryPacket packet = new TelemetryPacket();
-        intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
-        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
-
+        bot = new Bot(this);
+//        Pose startPos = new Pose(0,0,0);
+//        follower.setPose(startPos);follower.pose() = new Pose (0,0,0);
         follower = Constants.create(hardwareMap);
 
         //put telemetry that needs to be displayed after initialization
@@ -50,27 +47,23 @@ public class MainTeleOp extends OpMode {
             bot.gateAction();
         }
 
+        follower.manual(
+                -gamepad1.left_stick_y,
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
+        );
 
-
-        double forward =-gamepad1.left_stick_y;
-        double lateral = gamepad1.left_stick_x;
-        double turn = gamepad1.right_stick_x;
-        follower.manual(forward, lateral, turn);
-        Pose robotPose = follower.pose();
-
-        //bot.intake.closeGate().schedule();
+        follower.update();
 
         TelemetryPacket packet = new TelemetryPacket();
 
         //put all controller commands here
         //add any telemetry
-        telemetry.addData("Robot X", robotPose.x());
-        telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot heading", Math.toDegrees(robotPose.heading()));
+        telemetry.addData("Robot X", follower.pose().x());
+        telemetry.addData("Robot Y", follower.pose().y());
+        telemetry.addData("Robot heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Distance to goal", bot.getDistanceToHive());
 
-
-
-        follower.update();
         telemetry.update();
 
     }

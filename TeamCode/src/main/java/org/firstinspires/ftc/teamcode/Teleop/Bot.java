@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.PIDController;
 import org.firstinspires.ftc.teamcode.Teleop.Subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Config
 public class Bot {
@@ -31,9 +32,9 @@ public class Bot {
 
     private static final double incr_decr_RPM = 50;
     //poses
-    public static Pose startPos = new Pose(0,0,0);
-    public static double hivePoseX = 0;
-    public static double hivePoseY = 0;
+    public static Pose startPos = new Pose(83,9,Math.toRadians(90));
+    public static final double hivePoseX = 84;
+    public static final double hivePoseY = 70;
 
     //shooter components for regression, values are arbitrary change later
     public static double[] shooterComponents = {

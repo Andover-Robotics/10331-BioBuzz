@@ -97,6 +97,10 @@ public class TransferTester extends OpMode{
         );
 
         follower.update();
+        telemetry.addData("Robot X", follower.pose().x());
+        telemetry.addData("Robot Y", follower.pose().y());
+        telemetry.addData("Robot heading", Math.toDegrees(follower.pose().heading()));
+
 
         telemetry.addData("Intake Power", intake.intakeMotor.get());
         telemetry.addData("Intake Encoder Position", intake.intakeMotor.getCurrentPosition());
