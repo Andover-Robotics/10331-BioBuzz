@@ -1,12 +1,13 @@
 package org.firstinspires.ftc.teamcode.Teleop.Subsystems;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
-import com.arcrobotics.ftclib.hardware.motors.MotorEx;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.seattlesolvers.solverslib.util.InterpLUT;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
-import com.arcrobotics.ftclib.controller.PIDController;
+import com.seattlesolvers.solverslib.controller.PIDController;
 
 @Config
 public class Shooter {
@@ -32,16 +33,15 @@ public class Shooter {
     public static final double TICKS_PER_REV = 28.0;
     public boolean isPeriodic;
 
-    //if we end up doing interpolation
-    public final double[][] shooterLookupTable ={
-            {0,0},
-            {0,0}
-    };
-
     //if we end up doing regression
     public double regA = 0;
     public double regB = 0;
     public double regC = 0;
+
+    private static final InterpLUT shooterLookUpTable = new InterpLUT()
+            .add(24,1000)
+            .add(36, 2000)
+            .createLUT();
 
 
     public Shooter(OpMode opMode){
@@ -109,7 +109,7 @@ public class Shooter {
     }
 
     public double getInterpolatedRPM(double dist){
-        return 0;
+        return shooterLookUpTable.get(dist);
     }
     public double getRegressinRPM(double dist){
         return (regA * Math.pow(dist,2) + regB * dist+regC);

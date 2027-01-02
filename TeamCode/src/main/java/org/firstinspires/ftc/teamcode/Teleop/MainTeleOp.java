@@ -2,7 +2,8 @@ package org.firstinspires.ftc.teamcode.Teleop;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-import com.arcrobotics.ftclib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.util.InterpLUT;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -33,9 +34,6 @@ public class MainTeleOp extends OpMode {
     @Override
     public void loop() {
 
-        //double distToGoal = bot.getDistanceToHive();
-        //double targetRPM = bot.shooter.getInterpolatedRPM(distToGoal);
-
         if (gamepad1.left_trigger_pressed){
             bot.teleOpIntake();
         }
@@ -47,6 +45,10 @@ public class MainTeleOp extends OpMode {
             bot.gateAction();
         }
 
+        if (gamepad2.right_trigger_pressed) {
+            bot.teleOpShoot();
+        }
+
         follower.manual(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
@@ -54,6 +56,7 @@ public class MainTeleOp extends OpMode {
         );
 
         follower.update();
+        bot.updateBot();
 
         TelemetryPacket packet = new TelemetryPacket();
 

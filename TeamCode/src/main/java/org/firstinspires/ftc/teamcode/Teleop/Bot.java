@@ -1,11 +1,11 @@
 package org.firstinspires.ftc.teamcode.Teleop;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.arcrobotics.ftclib.command.Command;
-import com.arcrobotics.ftclib.command.InstantCommand;
-import com.arcrobotics.ftclib.command.SequentialCommandGroup;
-import com.arcrobotics.ftclib.drivebase.MecanumDrive;
-import com.arcrobotics.ftclib.geometry.Pose2d;
+import com.seattlesolvers.solverslib.command.Command;
+import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
+import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
+import com.seattlesolvers.solverslib.geometry.Pose2d;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -17,19 +17,16 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Config
 public class Bot {
-    //add all parts of bot here
     public static Bot instance;
     public OpMode opMode;
     public Shooter shooter;
     public Intake intake;
     public Follower follower;
-
     public boolean isIntake,isShooting, isGateOpen, isFlowerIntakePos;
     public static double intakePower = 1;
 
     //alliance boolean
     public boolean isRed;
-
     private static final double incr_decr_RPM = 50;
     //poses
     public static Pose startPos = new Pose(83,9,Math.toRadians(90));
@@ -107,12 +104,23 @@ public class Bot {
 
     public void teleOpShoot(){
         if (!isShooting){
+            double distToGoal = getDistanceToHive();
+            double targetRPM = shooter.getInterpolatedRPM(distToGoal);
+            shooter.setTargetRPM(targetRPM);
             shooter.enable();
             isShooting = true;
         } else {
             shooter.disable();
             isShooting = false;
         }
+    }
+
+    public void updateBot(){
+        if (isShooting){
+            double dist = getDistanceToHive();
+            shooter.setTargetRPM(shooter.getInterpolatedRPM(dist));
+        }
+        shooter.periodic();
     }
 
     public void teleOpPrep(){
@@ -124,13 +132,6 @@ public class Bot {
         double robotX = follower.pose().x();
         double robotY = follower.pose().y();
         return Math.hypot(hivePoseX - robotX, hivePoseY - robotY);
-    }
-
-    public static double regressionRPM(double dist){
-        //some equation smt like this depending on regression polynomial
-        double shooterAComponent = shooterComponents[0] + Math.pow(dist,4);
-        double regressionRPM = shooterAComponent + 50; //placeholder
-        return regressionRPM;
     }
 
     //----------------AUTONOMOUS------------
@@ -150,27 +151,5 @@ public class Bot {
     public void autonomousDancingServo() {
         //WXYZ needs to be set up
     }
-
-
-
-
-
-
-
-    /*public static void update() {
-        Bot.instance.shooter.periodic();
-    }
-
-
-    public void startShooter(double targetRPM) {
-        shooter.enable();
-        shooter.setTargetRPM(targetRPM);
-    }
-    public void stopShooter() {
-        shooter.disable();
-    }
-    public boolean isShooterAtSpeed() {
-        return shooter.checkSpeed();
-    }*/
 
 }

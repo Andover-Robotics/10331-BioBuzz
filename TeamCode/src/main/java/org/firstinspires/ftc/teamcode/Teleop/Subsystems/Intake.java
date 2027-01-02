@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.Teleop.Subsystems;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
-import com.arcrobotics.ftclib.hardware.motors.MotorEx;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.ivy.groups.Groups;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -37,11 +37,7 @@ public class Intake {
         flowerServo = opMode.hardwareMap.servo.get("flower");
 
     }
-    //tune these positions later
-//    public void raiseTheRoof() {dancingServo.setPosition(0);}
-//
-//    public void limbo(){dancingServo.setPosition(0);}
-//    public void getOnTheDanceFloor(){dancingServo.setPosition(0);}
+
     public void openGate() {gate.setPosition(openGatePos);}
     public void closeGate() {gate.setPosition(closeGatePos);}
 
