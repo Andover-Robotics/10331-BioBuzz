@@ -16,8 +16,7 @@ public class AutoScrimmageBlue extends OpMode {
 
     @Override
     public void init() {
-
-    }
+//ff    }
 
     @Override
     public void loop() {
